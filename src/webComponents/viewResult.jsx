@@ -189,6 +189,10 @@ async function handleStudentResultDownload() {
     }
   };
 
+  useEffect(()=>{
+    console.log(courseAnalysis)
+  },[courseAnalysis])
+
   return (
     <div className="result-container">
       <div className="result-header">
@@ -360,6 +364,7 @@ async function handleStudentResultDownload() {
                     }
                   }}
                   onChange={(e) => {
+                    console.log(e.target.value);
                     setCourseAnalysis({
                       ...courseAnalysis,
                       session: e.target.value,

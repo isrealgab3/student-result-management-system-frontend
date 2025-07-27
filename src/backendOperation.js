@@ -2,6 +2,7 @@ import axios from "axios";
 import { io } from "socket.io-client";
 
 export const serverAddress = "http://localhost:4200";
+// export const serverAddress = "";
 
 // Initialize socket after importing io
 export const socket = io(serverAddress, {
@@ -62,6 +63,7 @@ export async function addUser(newUser) {
 export async function getDepartment(newUser) {
   try {
     const response = await axios.get(`${serverAddress}/getDepartment`);
+    console.log(response)
     return response;
   } catch (error) {
     console.log("error fetching department " + error.message);

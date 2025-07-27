@@ -37,25 +37,34 @@ export default function AdminUploadResult() {
     }
   };
 
-  const handleUpload = async () => {
-    if (!selectedFile) {
-      toast.error("Please select a file");
-      return;
-    }
+const handleUpload = async () => {
+  if (!selectedFile) {
+    toast.error("Please select a file");
+    return;
+  }
 
+  const toastId = toast.loading("Uploading marksheet...");
+
+  try {
     const response = await uploadMarkSheetFunc({
       file: selectedFile,
       userId: user?._id,
     });
+    toast.dismiss()
 
     console.log(response);
+
     if (response?.success) {
-      toast.success("Marksheet uploaded successfully");
+      toast.success("Marksheet uploaded successfully", { id: toastId });
       setSelectedFile(null);
     } else {
-      toast.error(response?.error || response?.message || "Failed to upload marksheet");
+      toast.error(response?.error || response?.message || "Failed to upload marksheet", { id: toastId });
     }
-  };
+  } catch (error) {
+    console.error("Upload error:", error);
+    toast.error("An unexpected error occurred", { id: toastId });
+  }
+};
 
   const filteredResults = Array.isArray(uploadResultData?.uploadedResults)
     ? uploadResultData?.uploadedResults?.filter((result) => {
